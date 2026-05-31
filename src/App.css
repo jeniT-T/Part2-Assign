@@ -1,0 +1,223 @@
+/*NAME: SOU YEE ID:23195706*/
+
+/* Counter badge/button style */
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  /* Changes the border colour when the user hovers over the counter */
+  &:hover {
+    border-color: var(--accent-border);
+  }
+
+  /* Adds an accessible keyboard focus outline */
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Hero section used to position the main visual elements */
+.hero {
+  position: relative;
+
+  /* Centres all hero image layers horizontally */
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  /* Base image layer */
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  /* Framework and Vite images are positioned on top of the base */
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  /* Framework image layer */
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
+      scale(1.4);
+  }
+
+  /* Vite image layer */
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
+      scale(0.8);
+  }
+}
+
+/* Main centre area of the page */
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  /* Tablet and smaller screen layout */
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+/* Section used for next-step links or cards */
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  /* Each direct child div takes equal space */
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+
+    /* Reduce padding on smaller screens */
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  /* Icon style inside next-step cards */
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Stack next-step sections vertically on smaller screens */
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Documentation section border */
+#docs {
+  border-right: 1px solid var(--border);
+
+  /* On smaller screens, move border to the bottom */
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* List of links/buttons inside the next-steps section */
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  /* Logo inside link buttons */
+  .logo {
+    height: 18px;
+  }
+
+  /* Link button style */
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    /* Adds shadow when hovering over a link */
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+
+    /* Icon inside the button/link */
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  /* Responsive link layout for tablet and mobile */
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    /* Each list item takes about half the row */
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    /* Make links full width inside each list item */
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+/* Spacer area between page sections */
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+
+  /* Smaller spacer on smaller screens */
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+/* Decorative tick/arrow markers */
+.ticks {
+  position: relative;
+  width: 100%;
+
+  /* Shared styling for left and right tick markers */
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  /* Left tick marker */
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+
+  /* Right tick marker */
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}

@@ -1,0 +1,491 @@
+/* 
+  NAME: SOU YEE ID: 23195706
+
+  Main stylesheet for the React CabsOnline Part 2 application.
+  Controls layout, forms, tables, cards, buttons, route preview, assigned rows,
+  and responsive design.
+*/
+
+/* Applies border-box sizing to all elements so padding and borders are included in width/height */
+* {
+  box-sizing: border-box;
+}
+
+/* Main page styling, including font, background gradient, and page spacing */
+body {
+  font-family: 'Times New Roman', Times, serif;
+  background: linear-gradient(135deg, #3770c5, #afccf5);
+  margin: 0;
+  padding: 10px;
+  min-height: 100vh;
+}
+
+/* Main page wrapper used by each page component */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Navigation bar container */
+.navbar {
+  width: min(95%, 1200px);
+  margin: 20px auto;
+  background-color: white;
+  border-radius: 18px;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  box-shadow: inset 0 2px 5px rgba(80, 180, 255, 0.45),
+    inset 0 -4px 8px rgba(0, 80, 180, 0.75), 0 12px 24px rgba(0, 105, 210, 0.65);
+}
+
+/* Reusable white content container used across pages */
+.container {
+  width: min(95%, 1200px);
+  margin: 0 auto;
+  background-color: white;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: inset 0 2px 5px rgba(80, 180, 255, 0.45),
+    inset 0 -4px 8px rgba(0, 80, 180, 0.75), 0 12px 24px rgba(0, 105, 210, 0.65);
+}
+
+/* Centres the header content */
+.header-container {
+  text-align: center;
+}
+
+/* Main CabsOnline logo/title layout */
+.logotitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: blue;
+  font-size: 55px;
+  margin: 0 0 10px;
+}
+
+/* Circular taxi logo style */
+.logo-circle {
+  width: 70px;
+  height: 70px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(0, 145, 248, 0.35);
+  box-shadow: inset 0 2px 5px rgba(0, 145, 248),
+    inset 0 -4px 8px rgba(0, 145, 248), 0 12px 24px rgba(0, 145, 248, 0.505);
+  font-size: 34px;
+}
+
+/* Page heading style */
+h2 {
+  text-align: center;
+  color: black;
+  margin: 10px 0;
+  font-size: 30px;
+}
+
+/* Introductory text below headings */
+.intro {
+  text-align: center;
+  color: black;
+  margin-bottom: 25px;
+}
+
+/* Booking form grid layout with two columns on larger screens */
+.formgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px 24px;
+}
+
+/* Wrapper for each form label and input */
+.formgroup {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Label styling */
+label {
+  margin-top: 12px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Shared input and dropdown styling */
+input,
+select {
+  max-width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 9px;
+  font-size: 15px;
+  transition: 0.3s ease;
+}
+
+/* Focus effect for inputs and dropdowns */
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.35);
+}
+
+/* Shared style for buttons and input buttons */
+button,
+input[type='button'] {
+  padding: 12px 18px;
+  background: rgba(0, 145, 248, 0.35);
+  color: black;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: inset 0 2px 5px rgba(0, 145, 248),
+    inset 0 -4px 8px rgba(0, 145, 248), 0 12px 24px rgba(0, 145, 248, 0.505);
+  transition: 0.3s ease;
+}
+
+/* Hover effect for clickable buttons */
+button:hover,
+input[type='button']:hover {
+  background: rgba(0, 145, 248, 0.93);
+  color: white;
+  box-shadow: inset 0 2px 5px rgba(80, 180, 255, 0.45),
+    inset 0 -4px 8px rgba(0, 80, 180, 0.75), 0 12px 24px rgba(0, 105, 210, 0.65);
+  transform: translateY(-2px);
+}
+
+/* Disabled button style, used after a booking has already been assigned */
+button:disabled {
+  background: green;
+  color: white;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Submit button spans across the full booking form */
+.submit-btn {
+  grid-column: 1 / -1;
+  margin-top: 25px;
+  padding: 14px;
+  font-size: 16px;
+}
+
+/* Search area layout for admin and tracking pages */
+.searchbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+/* Search input width */
+.searchbox input[type='text'] {
+  width: 260px;
+}
+
+/* Shared message box styling */
+.message {
+  margin: 20px 0;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+/* Message text styling */
+.message p {
+  margin: 0;
+  font-weight: bold;
+  text-align: center;
+  white-space: pre-line;
+  line-height: 1.6;
+}
+
+/* Success message styling */
+.message.success {
+  background-color: #f0fdf4;
+  border: 1px solid #16a34a;
+  color: green;
+}
+
+/* Error message styling */
+.message.error {
+  background-color: #fee2e2;
+  border: 1px solid #dc2626;
+  color: #dc2626;
+}
+
+/* Table wrapper with horizontal scrolling */
+.content {
+  margin-top: 25px;
+  overflow-x: auto;
+}
+
+/* Booking table layout */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1050px;
+}
+
+/* Table header cells */
+th {
+  background-color: #2563eb;
+  color: white;
+  padding: 12px;
+  text-align: left;
+}
+
+/* Table data cells */
+td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Hover effect for table rows */
+tr:hover {
+  background-color: #f3f4f6;
+}
+
+/* Red status text for unassigned bookings */
+.status-unassigned {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+/* Green status text for assigned bookings */
+.status-assigned {
+  color: #16a34a;
+  font-weight: bold;
+}
+
+/* Admin assign-driver table cell */
+.assign-cell {
+  min-width: 230px;
+}
+
+/* Driver dropdown inside the booking table */
+.driver-select {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+/* Shared card style for tracking status and driver cards */
+.status-card,
+.driver-card {
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.15);
+}
+
+/* Card headings */
+.status-card h3,
+.driver-card h3 {
+  margin-top: 0;
+  color: #1d4ed8;
+}
+
+/* Driver cards grid layout */
+.driver-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 700px) {
+  /* Change booking form from two columns to one column */
+  .formgrid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Reduce container width and padding */
+  .container {
+    width: 95%;
+    padding: 22px;
+  }
+
+  /* Reduce title size */
+  .logotitle {
+    font-size: 32px;
+  }
+
+  /* Reduce taxi logo size */
+  .logo-circle {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+
+  /* Reduce heading size */
+  h2 {
+    font-size: 24px;
+  }
+
+  /* Stack search box items vertically */
+  .searchbox {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Make search input and button full width */
+  .searchbox input[type='text'],
+  .searchbox input[type='button'] {
+    width: 100%;
+  }
+}
+
+/* Route map preview section */
+.route-map {
+  margin-top: 30px;
+  padding: 22px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #eff6ff, #ffffff);
+  border: 1px solid #bfdbfe;
+  box-shadow: inset 0 2px 5px rgba(80, 180, 255, 0.25),
+    0 8px 18px rgba(0, 105, 210, 0.2);
+}
+
+/* Route map title */
+.route-map h3 {
+  text-align: center;
+  color: #1d4ed8;
+  margin-top: 0;
+}
+
+/* Empty map message style */
+.empty-map {
+  text-align: center;
+  color: #555;
+}
+
+/* Simulated map box */
+.map-box {
+  position: relative;
+  height: 160px;
+  margin: 20px 0;
+  border-radius: 18px;
+  background: linear-gradient(
+      90deg,
+      rgba(37, 99, 235, 0.08) 1px,
+      transparent 1px
+    ),
+    linear-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px), #f8fafc;
+  background-size: 30px 30px;
+  overflow: hidden;
+}
+
+/* Shared pickup and destination marker style */
+.map-point {
+  position: absolute;
+  z-index: 2;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: bold;
+  color: white;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Pickup map marker */
+.pickup-point {
+  left: 25px;
+  top: 60px;
+  background-color: #16a34a;
+}
+
+/* Destination map marker */
+.destination-point {
+  right: 25px;
+  top: 60px;
+  background-color: #dc2626;
+}
+
+/* Dashed route line between pickup and destination */
+.route-line {
+  position: absolute;
+  left: 120px;
+  right: 150px;
+  top: 82px;
+  height: 6px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    90deg,
+    #2563eb,
+    #2563eb 12px,
+    transparent 12px,
+    transparent 22px
+  );
+}
+
+/* Route details layout */
+.route-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+}
+
+/* Route detail text spacing */
+.route-details p {
+  margin: 5px 0;
+}
+
+/* Responsive route map layout for mobile screens */
+@media (max-width: 700px) {
+  /* Stack route details in one column */
+  .route-details {
+    grid-template-columns: 1fr;
+  }
+
+  /* Adjust route line position for smaller screens */
+  .route-line {
+    left: 95px;
+    right: 120px;
+  }
+
+  /* Reduce map marker size */
+  .map-point {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+}
+
+/* Style for rows where a booking has been assigned */
+.assigned-row {
+  background-color: #f0fdf4;
+}
+
+/* Hover style for assigned booking rows */
+.assigned-row:hover {
+  background-color: #dcfce7;
+}
+
+/* Style for rows where a booking is still unassigned */
+.unassigned-row {
+  background-color: white;
+}
+
+/* Makes the assign button take the full width of its table cell */
+.assign-btn {
+  width: 100%;
+}
+
+/* Style for the assigned button after a driver has been assigned */
+.assigned-btn,
+button.assigned-btn:disabled {
+  background: #16a34a;
+  color: white;
+  cursor: not-allowed;
+  box-shadow: 0 8px 18px rgba(22, 163, 74, 0.25);
+}
